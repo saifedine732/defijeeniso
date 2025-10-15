@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form.css"/>
+</head>
+<body>
+    <form>
+  <h2> Formulaire d'inscription</h2>
+  <label for="name">Nom:</label><br>
+    <input type="text" id="name" name="name">required<br><br>
+  <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+  <label for="password">Mot de passe:</label><br>
+    <input type="password" id="password" name="password" required><br><br>
+  <label for="age">Âge:</label><br>
+    <input type="number" id="age" name="age" min="0" max="120"><br><br>
+  <label for="gender">Genre:</label><br>
+    <select id="gender" name="gender">
+      <option value="male">Masculin</option>
+      <option value="female">Féminin</option>
+      <option value="other">Autre</option>
+    </select><br><br>
+  <input type="checkbox" id="subscribe" name="subscribe">
+    <label for="subscribe">S'abonner à la newsletter</label><br><br>
+  <input type="submit" value="S'inscrire">  
+ <input type="reset" value="réintialiser">  
+
+
+    </form>
+    
+</body>
+</html>
+
+

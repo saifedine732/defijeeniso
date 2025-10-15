@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Bases de JavaScript</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .example-area {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .interactive-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        input, select {
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .output {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            min-height: 50px;
+            margin-top: 1rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary);
+            color: white;
+            margin-top: 2rem;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Les Bases de JavaScript</h1>
+            <p>Guide interactif pour apprendre JavaScript pour le développement web</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="intro">Introduction</div>
+            <div class="tab" data-tab="variables">Variables</div>
+            <div class="tab" data-tab="functions">Fonctions</div>
+            <div class="tab" data-tab="dom">DOM</div>
+            <div class="tab" data-tab="events">Événements</div>
+        </div>
+        
+        <div class="tab-content active" id="intro">
+            <div class="card">
+                <h2>Qu'est-ce que JavaScript ?</h2>
+                <p>JavaScript est un langage de programmation qui permet de créer du contenu interactif sur les pages web.</p>
+                <p>Contrairement à HTML (structure) et CSS (style), JavaScript ajoute de l'interactivité et des comportements dynamiques.</p>
+                
+                <div class="code-block">
+// Exemple simple de JavaScript
+console.log("Bonjour le monde !");
+alert("Bienvenue sur notre site !");
+                </div>
+                
+                <div class="example-area">
+                    <h3>Essayez vous-même :</h3>
+                    <button onclick="afficherAlerte()">Afficher une alerte</button>
+                    <button onclick="afficherDate()">Afficher la date</button>
+                    <div class="output" id="intro-output"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="variables">
+            <div class="card">
+                <h2>Variables et Types de Données</h2>
+                <p>Les variables sont des conteneurs pour stocker des données.</p>
+                
+                <div class="code-block">
+// Déclaration de variables
+let nom = "Alice";        // Chaîne de caractères
+let age = 30;             // Nombre
+let estEtudiant = true;   // Booléen
+let hobbies = ["lecture", "sport", "musique"]; // Tableau
+let personne = {          // Objet
+    nom: "Bob",
+    age: 25
+};
+                </div>
+                
+                <div class="example-area">
+                    <h3>Créez votre propre variable :</h3>
+                    <div class="interactive-section">
+                        <input type="text" id="var-nom" placeholder="Votre nom">
+                        <input type="number" id="var-age" placeholder="Votre âge">
+                        <select id="var-hobby">
+                            <option value="lecture">Lecture</option>
+                            <option value="sport">Sport</option>
+                            <option value="musique">Musique</option>
+                            <option value="voyage">Voyage</option>
+                        </select>
+                        <button onclick="creerVariable()">Créer la variable</button>
+                    </div>
+                    <div class="output" id="variables-output"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="functions">
+            <div class="card">
+                <h2>Fonctions</h2>
+                <p>Les fonctions permettent de regrouper du code réutilisable.</p>
+                
+                <div class="code-block">
+// Déclaration d'une fonction
+function saluer(nom) {
+    return "Bonjour, " + nom + " !";
+}
+
+// Appel de la fonction
+let message = saluer("Alice");
+console.log(message); // Affiche "Bonjour, Alice !"
+                </div>
+                
+                <div class="example-area">
+                    <h3>Créez votre propre fonction :</h3>
+                    <div class="interactive-section">
+                        <input type="text" id="func-nom" placeholder="Nom à saluer">
+                        <button onclick="utiliserFonction()">Utiliser la fonction</button>
+                    </div>
+                    <div class="output" id="functions-output"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="dom">
+            <div class="card">
+                <h2>Manipulation du DOM</h2>
+                <p>Le DOM (Document Object Model) représente la structure de la page web.</p>
+                <p>JavaScript permet de manipuler le DOM pour modifier le contenu, le style et la structure.</p>
+                
+                <div class="code-block">
+// Sélectionner un élément
+let element = document.getElementById("mon-element");
+
+// Modifier le contenu
+element.textContent = "Nouveau contenu";
+
+// Modifier le style
+element.style.color = "red";
+
+// Ajouter une classe
+element.classList.add("ma-classe");
+                </div>
+                
+                <div class="example-area">
+                    <h3>Manipulez cet élément :</h3>
+                    <div class="interactive-section">
+                        <input type="text" id="dom-text" placeholder="Nouveau texte">
+                        <input type="color" id="dom-color" value="#3498db">
+                        <button onclick="manipulerDOM()">Appliquer les changements</button>
+                    </div>
+                    <div class="output" id="dom-output">
+                        Ce texte peut être modifié avec JavaScript !
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="events">
+            <div class="card">
+                <h2>Événements</h2>
+                <p>Les événements sont des actions qui se produisent sur la page web (clics, frappes de clavier, etc.).</p>
+                <p>JavaScript permet de réagir à ces événements.</p>
+                
+                <div class="code-block">
+// Ajouter un écouteur d'événement
+document.getElementById("mon-bouton").addEventListener("click", function() {
+    alert("Bouton cliqué !");
+});
+
+// Événements courants : click, mouseover, keydown, submit, etc.
+                </div>
+                
+                <div class="example-area">
+                    <h3>Testez différents événements :</h3>
+                    <div class="interactive-section">
+                        <button id="event-button">Cliquez-moi !</button>
+                        <input type="text" id="event-input" placeholder="Tapez quelque chose">
+                        <div id="event-area" style="height: 100px; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+                            Passez la souris ici
+                        </div>
+                    </div>
+                    <div class="output" id="events-output">
+                        Les événements s'afficheront ici.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Guide interactif sur les bases de JavaScript - Développement Web</p>
+            <p>Pratiquez régulièrement pour maîtriser ces concepts !</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mise à jour de la barre de progression
+        function updateProgress() {
+            const tabs = document.querySelectorAll('.tab');
+            const activeTab = document.querySelector('.tab.active');
+            const activeIndex = Array.from(tabs).indexOf(activeTab);
+            const progress = (activeIndex / (tabs.length - 1)) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+        
+        // Navigation par onglets
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Désactiver tous les onglets
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Activer l'onglet cliqué
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+                
+                updateProgress();
+            });
+        });
+        
+        // Fonctions pour l'onglet Introduction
+        function afficherAlerte() {
+            alert("Bonjour ! Ceci est une alerte JavaScript.");
+        }
+        
+        function afficherDate() {
+            const now = new Date();
+            document.getElementById('intro-output').innerHTML = `Date actuelle : ${now.toLocaleString('fr-FR')}`;
+        }
+        
+        // Fonctions pour l'onglet Variables
+        function creerVariable() {
+            const nom = document.getElementById('var-nom').value || "Inconnu";
+            const age = document.getElementById('var-age').value || "Inconnu";
+            const hobby = document.getElementById('var-hobby').value;
+            
+            document.getElementById('variables-output').innerHTML = `
+                <p><strong>Nom:</strong> ${nom}</p>
+                <p><strong>Âge:</strong> ${age}</p>
+                <p><strong>Hobby:</strong> ${hobby}</p>
+                <p>Ces données sont maintenant stockées dans des variables JavaScript !</p>
+            `;
+        }
+        
+        // Fonctions pour l'onglet Fonctions
+        function saluer(nom) {
+            return `Bonjour, ${nom} ! Bienvenue dans le monde de JavaScript.`;
+        }
+        
+        function utiliserFonction() {
+            const nom = document.getElementById('func-nom').value || "Visiteur";
+            const message = saluer(nom);
+            document.getElementById('functions-output').innerHTML = message;
+        }
+        
+        // Fonctions pour l'onglet DOM
+        function manipulerDOM() {
+            const nouveauTexte = document.getElementById('dom-text').value;
+            const nouvelleCouleur = document.getElementById('dom-color').value;
+            const output = document.getElementById('dom-output');
+            
+            if (nouveauTexte) {
+                output.textContent = nouveauTexte;
+            }
+            
+            output.style.color = nouvelleCouleur;
+        }
+        
+        // Fonctions pour l'onglet Événements
+        document.getElementById('event-button').addEventListener('click', function() {
+            document.getElementById('events-output').innerHTML += '<p>Bouton cliqué !</p>';
+        });
+        
+        document.getElementById('event-input').addEventListener('keyup', function(e) {
+            document.getElementById('events-output').innerHTML += `<p>Touche pressée: ${e.key}</p>`;
+        });
+        
+        document.getElementById('event-area').addEventListener('mouseover', function() {
+            document.getElementById('events-output').innerHTML += '<p>Souris passée sur la zone !</p>';
+        });
+        
+        // Initialiser la barre de progression
+        updateProgress();
+    </script>
+</body>
+</html>
